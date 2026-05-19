@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}">
+<head>
+    <title>목록</title>
+</head>
+<body>
+<section layout:fragment="content">
+    <h2>Sample 목록</h2>
+
+    <form th:action="@{/samples}" method="get" class="search-form">
+        <input type="text" name="title" th:value="${condition.title}" placeholder="제목 검색">
+        <input type="text" name="content" th:value="${condition.content}" placeholder="내용 검색">
+        <button type="submit">검색</button>
+        <a th:href="@{/samples}" class="btn btn-secondary">초기화</a>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>제목</th>
+            <th>등록일</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${page.content}">
+            <td th:text="${item.id}"></td>
+            <td><a th:href="@{/samples/{id}(id=${item.id})}" th:text="${item.title}"></a></td>
+            <td th:text="${#temporals.format(item.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+        </tr>
+        <tr th:if="${page.content.empty}">
+            <td colspan="3" class="text-center">데이터가 없습니다.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="pagination" th:if="${page.totalPages > 1}">
+        <a th:if="${!page.first}"
+           th:href="@{/samples(page=${page.number - 1}, title=${condition.title}, content=${condition.content})}">&laquo; 이전</a>
+        <span th:each="i : ${#numbers.sequence(0, page.totalPages - 1)}">
+            <a th:if="${i != page.number}"
+               th:href="@{/samples(page=${i}, title=${condition.title}, content=${condition.content})}"
+               th:text="${i + 1}"></a>
+            <strong th:if="${i == page.number}" th:text="${i + 1}"></strong>
+        </span>
+        <a th:if="${!page.last}"
+           th:href="@{/samples(page=${page.number + 1}, title=${condition.title}, content=${condition.content})}">다음 &raquo;</a>
+    </div>
+
+    <div class="actions">
+        <a th:href="@{/samples/new}" class="btn">새로 등록</a>
+    </div>
+</section>
+</body>
+</html>

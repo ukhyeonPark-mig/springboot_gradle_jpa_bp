@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Spring Boot BP</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header>
+    <nav>
+        <a th:href="@{/}" class="logo">Spring Boot BP</a>
+        <ul>
+            <li><a th:href="@{/samples}">Sample 목록</a></li>
+            <li><a th:href="@{/samples/new}">Sample 등록</a></li>
+        </ul>
+    </nav>
+</header>
+<main>
+    <div class="container">
+        <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+        <section layout:fragment="content"></section>
+    </div>
+</main>
+<footer>
+    <p>&copy; 2024 Spring Boot Boilerplate</p>
+</footer>
+</body>
+</html>
